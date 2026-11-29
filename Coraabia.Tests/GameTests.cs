@@ -202,6 +202,31 @@ public class GameTests
     }
 
     [Fact]
+    public void Create_SixCards_DealsThreeToEachSide()
+    {
+        List<Card> cards = [.. Enumerable.Range(0, 6).Select(i => TestCards.Make($"Card{i}"))];
+
+        var game = Game.Create(cards);
+
+        Assert.Equal(3, game.PlayerCount);
+        Assert.Equal(3, game.EnemyCount);
+    }
+
+    [Fact]
+    public void Create_CalledManyTimes_DealsDifferentTopCards()
+    {
+        var topCardNames = Enumerable.Range(0, 50)
+            .Select(_ => Game.Create(MakeCards(20)).PlayerCard.Name);
+
+        var differentNames = topCardNames.Distinct().Count();
+
+        Assert.True(differentNames > 1);
+    }
+
+    private static List<Card> MakeCards(int count) =>
+        [.. Enumerable.Range(0, count).Select(i => TestCards.Make($"Card{i}"))];
+
+    [Fact]
     public void EnemyCount_EnemyDeckWithTwoCards_ReturnsTwo()
     {
         var player = new Deck([TestCards.Make("Fila")]);

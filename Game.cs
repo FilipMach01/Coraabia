@@ -16,6 +16,14 @@ public class Game(Deck player, Deck enemy)
     public Parameter ChooseEnemyParameter() =>
         Enum.GetValues<Parameter>().MaxBy(parameter => EnemyCard.GetStat(parameter));
 
+    public static Game Create(List<Card> cards)
+    {
+        Deck cardsDeck = new Deck(cards);
+        cardsDeck.Shuffle();
+        (Deck playerDeck, Deck enemyDeck) = cardsDeck.Deal();
+        return new Game(playerDeck, enemyDeck);
+    }
+    
     public Outcome? Result => (player.Count, enemy.Count) switch
     {
         (0, _) => Outcome.EnemyWins,
