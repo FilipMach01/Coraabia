@@ -7,14 +7,21 @@ public class ConsoleGameTests
     [Fact]
     public void Run_EnemyHasNoCards_PrintsYouWin()
     {
-        var player = new Deck([TestCards.Make("Fila")]);
-        var enemy = new Deck([]);
-        var output = new StringWriter();
-        var consoleGame = new ConsoleGame(new Game(player, enemy), new StringReader(""), output);
+        var game = new Game(new Deck([TestCards.Make("Fila")]), new Deck([]));
 
-        consoleGame.Run();
+        var screen = RunWithInput(game, "");
 
-        Assert.Contains("You win", output.ToString());
+        Assert.Contains("You win", screen);
+    }
+
+    [Fact]
+    public void Run_PlayerHasNoCards_PrintsYouLose()
+    {
+        var game = new Game(new Deck([]), new Deck([TestCards.Make("Enemy")]));
+
+        var screen = RunWithInput(game, "");
+
+        Assert.Contains("You lose", screen);
     }
 
     [Fact]
@@ -31,13 +38,35 @@ public class ConsoleGameTests
     [Fact]
     public void Run_ValidInput_PlaysRoundWithThatParameter()
     {
-        var player = new Deck([TestCards.Make("Fila", danger: 6)]);
-        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+        var player = new Deck([TestCards.Make("Fila", danger: 6, power: 1)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, power: 9)]);
         var game = new Game(player, enemy);
 
         RunWithInput(game, "danger");
 
         Assert.Equal(2, game.PlayerCount);
+    }
+
+    [Fact]
+    public void Run_TwoRoundGame_PromptsOncePerRound()
+    {
+        var player = new Deck([TestCards.Make("Strong", danger: 9), TestCards.Make("Stronger", danger: 8)]);
+        var enemy = new Deck([TestCards.Make("Weak", danger: 1), TestCards.Make("Weaker", danger: 2)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger\ndanger");
+
+        Assert.Equal(2, screen.Split("Enter parameter:").Length - 1);
+    }
+
+    [Fact]
+    public void Run_EnemyWonLastRound_DoesNotAskPlayerAgain()
+    {
+        var player = new Deck([TestCards.Make("Weak", danger: 1), TestCards.Make("Brawler", danger: 9)]);
+        var enemy = new Deck([TestCards.Make("Bruiser", danger: 9), TestCards.Make("Thinker", power: 9)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Equal(1, screen.Split("Enter parameter:").Length - 1);
     }
 
     private static string RunWithInput(Game game, string input)

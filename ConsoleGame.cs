@@ -2,20 +2,58 @@
 
 public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter)
 {
-    public void Run()
+    private Parameter? ReadPlayerParameter()
     {
-        while (game.IsOver)
+        while (true)
         {
             textWriter.WriteLine("Enter parameter: ");
             string? input = textReader.ReadLine();
-            if (input != null && ParameterParser.Parse(input) != null)
+                
+            if (input == null) return null;
+            Parameter? inputParameter = ParameterParser.Parse(input);
+
+            if (inputParameter == null)
             {
-                break;
+                textWriter.WriteLine("incorrect input");
+                continue;
             }
 
-            textWriter.WriteLine("incorrect input");
+            return inputParameter;
+
         }
+    }
+    public void Run()
+    {
         
-        textWriter.WriteLine(game.PlayerCard.ToString());
+        while (!game.IsOver)
+        {
+            textWriter.WriteLine(game.PlayerCard.ToString());
+            if (game.IsPlayerTurn)
+            {
+                
+                Parameter? parameter = ReadPlayerParameter();
+                if (parameter == null) return;
+                game.Play(parameter.Value);
+
+            }
+            else
+            {
+                Parameter enemyParameter = game.ChooseEnemyParameter();
+                game.Play(enemyParameter);
+            }
+
+            
+        }
+
+        string result = game.Result switch
+        {
+            Outcome.EnemyWins => "You lose",
+            Outcome.PlayerWins => "You win",
+            _ => "game not finished"
+        };
+        
+        textWriter.WriteLine(result);  
+
+
     }
 }
