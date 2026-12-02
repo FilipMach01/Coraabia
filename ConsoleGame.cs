@@ -38,8 +38,18 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             Parameter? chosen = game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter();
             if (chosen == null) return;
             
+            string enemyCard = game.EnemyCard.ToString();
+            Outcome outcome = game.Play(chosen.Value);
             
-            game.Play(chosen.Value);
+            string roundResult = outcome switch
+            {
+                Outcome.EnemyWins => "You lose the round",
+                Outcome.PlayerWins => "You win the round",
+                _ => "the round is draw"
+            };
+            textWriter.WriteLine(enemyCard);
+            textWriter.WriteLine(roundResult);
+
         }
 
         string result = game.Result switch
@@ -48,6 +58,8 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             Outcome.PlayerWins => "You win",
             _ => "game not finished"
         };
+        
+        
         
         textWriter.WriteLine(result);  
 
