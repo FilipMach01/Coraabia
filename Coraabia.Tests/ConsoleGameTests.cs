@@ -61,12 +61,27 @@ public class ConsoleGameTests
     [Fact]
     public void Run_EnemyWonLastRound_DoesNotAskPlayerAgain()
     {
+        var screen = RunWithInput(GameWithEnemyOnTurn(), "danger");
+
+        Assert.Equal(1, screen.Split("Enter parameter:").Length - 1);
+    }
+
+    [Fact]
+    public void Run_EnemyTurn_AnnouncesTheStatTheEnemyChose()
+    {
+        var screen = RunWithInput(GameWithEnemyOnTurn(), "danger");
+
+        Assert.Contains("Enemy chooses Power", screen);
+    }
+
+    // The enemy wins the first round on Danger, so the second round is its turn,
+    // and the card it holds by then is strongest on Power.
+    private static Game GameWithEnemyOnTurn()
+    {
         var player = new Deck([TestCards.Make("Weak", danger: 1), TestCards.Make("Brawler", danger: 9)]);
         var enemy = new Deck([TestCards.Make("Bruiser", danger: 9), TestCards.Make("Thinker", power: 9)]);
 
-        var screen = RunWithInput(new Game(player, enemy), "danger");
-
-        Assert.Equal(1, screen.Split("Enter parameter:").Length - 1);
+        return new Game(player, enemy);
     }
 
     private static string RunWithInput(Game game, string input)

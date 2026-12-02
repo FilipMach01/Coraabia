@@ -22,27 +22,24 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
 
         }
     }
-    public void Run()
+
+    private Parameter AnnounceEnemyParameter()
     {
+        Parameter chosen = game.ChooseEnemyParameter();
+        textWriter.WriteLine($"Enemy chooses {chosen}");
+        return chosen;
+    }
+    public void Run()
+    { 
         
         while (!game.IsOver)
         {
             textWriter.WriteLine(game.PlayerCard.ToString());
-            if (game.IsPlayerTurn)
-            {
-                
-                Parameter? parameter = ReadPlayerParameter();
-                if (parameter == null) return;
-                game.Play(parameter.Value);
-
-            }
-            else
-            {
-                Parameter enemyParameter = game.ChooseEnemyParameter();
-                game.Play(enemyParameter);
-            }
-
+            Parameter? chosen = game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter();
+            if (chosen == null) return;
             
+            
+            game.Play(chosen.Value);
         }
 
         string result = game.Result switch
