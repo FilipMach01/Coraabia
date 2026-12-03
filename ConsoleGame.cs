@@ -29,6 +29,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         textWriter.WriteLine($"Enemy chooses {chosen}");
         return chosen;
     }
+    
     public void Run()
     { 
         
@@ -49,6 +50,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             };
             textWriter.WriteLine(enemyCard);
             textWriter.WriteLine(roundResult);
+            textWriter.WriteLine("-----------------------");
 
         }
 
@@ -59,10 +61,6 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             _ => "game not finished"
         };
         
-        
-        
         textWriter.WriteLine(result);  
-
-
     }
 }
