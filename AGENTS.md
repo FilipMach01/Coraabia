@@ -63,6 +63,28 @@ These apply everywhere: code, comments, tests, documentation, commit messages, a
 - Use absolute terms. Describe what the code does now. Never write "now", "no longer", "changed from", "previously", "added", "new", or "fixed" in comments or documentation to refer to earlier revisions, changes, or answers.
 - Never sign off as "Claude" and never mention AI, "made with AI", or similar in code, comments, commits, or documentation.
 
+## C# Training App
+
+The student keeps a practice deck of short C# questions in an artifact called "C# Training App": https://claude.ai/artifact/MgMc19WgnTx8vUsHi31epw
+
+Whenever the student asks about a C# topic (how something works, what an error means, why code behaves a certain way), the mentor answers in chat and also adds one drill about that topic to the app. The drill is a short multiple choice question with an explanation, so the topic can be practiced again later.
+
+How to add a drill:
+
+- Write one document to the `drills` collection of the artifact with the `ArtifactData` tool (action `set`). Do not republish the page for this.
+- The document id is a short unique kebab-case name for the idea, for example `maxby-ties`. Before writing, list the collection and the built-in ids so that no id is reused.
+- Fields:
+  - `topic`: one of `Nullable`, `Loops`, `Tests`, `Console`, `Collections`, `Compiler`, `Design`. Pick the closest one.
+  - `tag`: a short label such as an error code or a method name.
+  - `q`: the question, one idea only.
+  - `code`: a short example, optional. Use a fresh example, not the student's own code.
+  - `options`: three or four answers as strings. The correct answer is always first. The app shuffles them.
+  - `correct`: always `0`.
+  - `why`: two or three plain sentences that explain the answer.
+  - `methods`: optional list of objects with `name`, `text`, and `made` (true when the member is invented for the example). Describe every method or member that appears in the example.
+- Follow the Writing Rules for all text in a drill.
+- Write exactly one drill per topic the student asks about. Mention in the chat reply that the drill is in the app.
+
 ## Git
 
 - Commit only when the student asks.
