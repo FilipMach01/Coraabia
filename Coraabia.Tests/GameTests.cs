@@ -152,6 +152,18 @@ public class GameTests
     }
 
     [Fact]
+    public void PlayerScore_PlayerWinsRound_AddsPointsOfPlayerCard()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6, points: 3), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, points: 2), TestCards.Make("Other")]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(3, game.PlayerScore);
+    }
+
+    [Fact]
     public void PlayerCard_PlayerHasCards_ReturnsTopCard()
     {
         var top = TestCards.Make("Fila");
