@@ -46,4 +46,12 @@ public class CardTests
 
         Assert.Equal(0, value);
     }
+
+    [Fact]
+    public void Points_CardCreatedWithPoints_ReturnsThem()
+    {
+        var card = new Card("Fila", new Dictionary<Parameter, int>(), points: 3);
+
+        Assert.Equal(3, card.Points);
+    }
 }
