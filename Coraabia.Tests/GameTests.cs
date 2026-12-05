@@ -17,7 +17,7 @@ public class GameTests
     }
 
     [Fact]
-    public void Play_PlayerTopCardHigher_PlayerTakesBothCards()
+    public void Play_PlayerTopCardHigher_BothCardsLeaveTheGame()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 6)]);
         var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
@@ -25,12 +25,12 @@ public class GameTests
 
         game.Play(Parameter.Danger);
 
-        Assert.Equal(2, player.Count);
+        Assert.Equal(0, player.Count);
         Assert.Equal(0, enemy.Count);
     }
 
     [Fact]
-    public void Play_EnemyTopCardHigher_EnemyTakesBothCards()
+    public void Play_EnemyTopCardHigher_BothCardsLeaveTheGame()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 5)]);
         var enemy = new Deck([TestCards.Make("Enemy", danger: 6)]);
@@ -39,7 +39,7 @@ public class GameTests
         game.Play(Parameter.Danger);
 
         Assert.Equal(0, player.Count);
-        Assert.Equal(2, enemy.Count);
+        Assert.Equal(0, enemy.Count);
     }
 
     [Fact]
@@ -161,6 +161,18 @@ public class GameTests
         game.Play(Parameter.Danger);
 
         Assert.Equal(3, game.PlayerScore);
+    }
+
+    [Fact]
+    public void PlayerScore_EnemyWinsRound_StaysZero()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5, points: 3), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 6, points: 2), TestCards.Make("Other")]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(0, game.PlayerScore);
     }
 
     [Fact]

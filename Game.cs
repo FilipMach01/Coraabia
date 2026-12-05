@@ -2,10 +2,13 @@
 
 public class Game(Deck player, Deck enemy)
 {
+    
     public Card PlayerCard => player.TopCard;
-
+    public int PlayerScore { get; private set; } = 0;
     public int PlayerCount => player.Count;
     public Card EnemyCard => enemy.TopCard;
+
+    public int EnemyScore { get; private set; } = 0;
     public int EnemyCount => enemy.Count;
 
     public bool IsOver => player.Count == 0 || enemy.Count == 0;
@@ -30,13 +33,6 @@ public class Game(Deck player, Deck enemy)
         (_, 0) => Outcome.PlayerWins,
         (_, _) => null
     };
-    
-    private void Take(Deck winner, Card a, Card b)
-    {
-        winner.AddCard(a);
-        winner.AddCard(b);
-    }
-    
     
     public Outcome Play(Parameter parameter)
     {
@@ -63,13 +59,24 @@ public class Game(Deck player, Deck enemy)
 
         if (winner != null)
         {
-            Take(winner,playerCard,enemyCard);
+            if (winner == player)
+            {
+                PlayerScore += playerCard.Points;
+            }
+            else
+            {
+                EnemyScore += enemyCard.Points;
+            }
         }
         else
         {
             player.AddCard(playerCard);
             enemy.AddCard(enemyCard);
         }
+
+        
         return outcome;
     }
+
+    
 }
