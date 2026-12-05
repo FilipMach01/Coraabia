@@ -44,7 +44,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             
             string roundResult = outcome switch
             {
-                Outcome.EnemyWins => "You lose the round",
+                Outcome.EnemyWins => "You lose the round" ,
                 Outcome.PlayerWins => "You win the round",
                 _ => "the round is draw"
             };
