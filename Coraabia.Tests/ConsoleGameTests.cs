@@ -27,6 +27,17 @@ public class ConsoleGameTests
     }
 
     [Fact]
+    public void Run_ScoresEqualAtTheEnd_PrintsYouDraw()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("You draw", screen);
+    }
+
+    [Fact]
     public void Run_GameInProgress_PrintsPlayerCard()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 6)]);

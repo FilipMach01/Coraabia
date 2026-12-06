@@ -43,10 +43,10 @@ public class GameTests
     }
 
     [Fact]
-    public void Play_EqualStats_EachPlayerKeepsOwnCard()
+    public void Play_EqualStats_BothCardsLeaveTheGame()
     {
-        var player = new Deck([TestCards.Make("Fila", danger: 5)]);
-        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+        var player = new Deck([TestCards.Make("Fila", danger: 5), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5), TestCards.Make("Other")]);
         var game = new Game(player, enemy);
 
         game.Play(Parameter.Danger);

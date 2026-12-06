@@ -58,6 +58,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         {
             Outcome.EnemyWins => "You lose",
             Outcome.PlayerWins => "You win",
+            Outcome.Draw => "You draw",
             _ => "game not finished"
         };
         

@@ -26,13 +26,14 @@ public class Game(Deck player, Deck enemy)
         (Deck playerDeck, Deck enemyDeck) = cardsDeck.Deal();
         return new Game(playerDeck, enemyDeck);
     }
-    
-    public Outcome? Result => PlayerScore.CompareTo(EnemyScore) switch
-    {
-        < 0 => Outcome.EnemyWins,
-        0 => Outcome.Draw,
-        > 0 => Outcome.PlayerWins
-    };
+    public Outcome? Result => IsOver
+        ? PlayerScore.CompareTo(EnemyScore) switch
+        {
+            < 0 => Outcome.EnemyWins,
+            0 => Outcome.Draw,
+            > 0 => Outcome.PlayerWins
+        }
+        : null;
     
     public Outcome Play(Parameter parameter)
     {
@@ -68,12 +69,6 @@ public class Game(Deck player, Deck enemy)
                 EnemyScore += enemyCard.Points;
             }
         }
-        else
-        {
-            player.AddCard(playerCard);
-            enemy.AddCard(enemyCard);
-        }
-
         
         return outcome;
     }
