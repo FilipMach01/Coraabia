@@ -14,6 +14,10 @@ public class Game(Deck player, Deck enemy)
     public bool IsOver => player.Count == 0 || enemy.Count == 0;
 
     private Outcome _lastWinner = Outcome.PlayerWins;
+
+    private int _playerCarry = 0;
+
+    private int _enemyCarry = 0;
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
 
     public Parameter ChooseEnemyParameter() =>

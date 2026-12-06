@@ -56,6 +56,19 @@ public class GameTests
     }
 
     [Fact]
+    public void PlayerScore_PlayerWinsAfterTie_AddsPointsOfBothPlayerCards()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5, points: 1), TestCards.Make("Second", danger: 6, points: 2)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, points: 4), TestCards.Make("Other", danger: 5, points: 3)]);
+        var game = new Game(player, enemy);
+        game.Play(Parameter.Danger);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(3, game.PlayerScore);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);
