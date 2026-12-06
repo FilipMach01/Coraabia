@@ -68,27 +68,42 @@ public class GameTests
     }
 
     [Fact]
-    public void Result_EnemyDeckEmpty_ReturnsPlayerWins()
+    public void Result_BothDecksEmptyAndEnemyHasHigherScore_ReturnsEnemyWins()
     {
-        var player = new Deck([TestCards.Make("Fila")]);
-        var enemy = new Deck([]);
+        var player = new Deck([TestCards.Make("Fila", danger: 5, points: 2)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 6, points: 3)]);
         var game = new Game(player, enemy);
-
-        var result = game.Result;
-
-        Assert.Equal(Outcome.PlayerWins, result);
-    }
-
-    [Fact]
-    public void Result_PlayerDeckEmpty_ReturnsEnemyWins()
-    {
-        var player = new Deck([]);
-        var enemy = new Deck([TestCards.Make("Enemy")]);
-        var game = new Game(player, enemy);
+        game.Play(Parameter.Danger);
 
         var result = game.Result;
 
         Assert.Equal(Outcome.EnemyWins, result);
+    }
+
+    [Fact]
+    public void Result_BothDecksEmptyAndScoresEqual_ReturnsDraw()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+        var game = new Game(player, enemy);
+        game.Play(Parameter.Danger);
+
+        var result = game.Result;
+
+        Assert.Equal(Outcome.Draw, result);
+    }
+
+    [Fact]
+    public void Result_BothDecksEmptyAndPlayerHasHigherScore_ReturnsPlayerWins()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6, points: 3)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, points: 2)]);
+        var game = new Game(player, enemy);
+        game.Play(Parameter.Danger);
+
+        var result = game.Result;
+
+        Assert.Equal(Outcome.PlayerWins, result);
     }
 
     [Fact]

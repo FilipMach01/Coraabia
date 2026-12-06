@@ -7,9 +7,10 @@ public class ConsoleGameTests
     [Fact]
     public void Run_EnemyHasNoCards_PrintsYouWin()
     {
-        var game = new Game(new Deck([TestCards.Make("Fila")]), new Deck([]));
+        var player = new Deck([TestCards.Make("Fila", danger: 6, points: 3)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
 
-        var screen = RunWithInput(game, "");
+        var screen = RunWithInput(new Game(player, enemy), "danger");
 
         Assert.Contains("You win", screen);
     }
@@ -17,9 +18,10 @@ public class ConsoleGameTests
     [Fact]
     public void Run_PlayerHasNoCards_PrintsYouLose()
     {
-        var game = new Game(new Deck([]), new Deck([TestCards.Make("Enemy")]));
+        var player = new Deck([TestCards.Make("Fila", danger: 5)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 6, points: 2)]);
 
-        var screen = RunWithInput(game, "");
+        var screen = RunWithInput(new Game(player, enemy), "danger");
 
         Assert.Contains("You lose", screen);
     }
@@ -38,13 +40,13 @@ public class ConsoleGameTests
     [Fact]
     public void Run_ValidInput_PlaysRoundWithThatParameter()
     {
-        var player = new Deck([TestCards.Make("Fila", danger: 6, power: 1)]);
-        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, power: 9)]);
+        var player = new Deck([TestCards.Make("Fila", danger: 6, power: 1, points: 3)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, power: 9, points: 2)]);
         var game = new Game(player, enemy);
 
         RunWithInput(game, "danger");
 
-        Assert.Equal(2, game.PlayerCount);
+        Assert.Equal(3, game.PlayerScore);
     }
 
     [Fact]

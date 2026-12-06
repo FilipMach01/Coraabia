@@ -27,11 +27,11 @@ public class Game(Deck player, Deck enemy)
         return new Game(playerDeck, enemyDeck);
     }
     
-    public Outcome? Result => (player.Count, enemy.Count) switch
+    public Outcome? Result => PlayerScore.CompareTo(EnemyScore) switch
     {
-        (0, _) => Outcome.EnemyWins,
-        (_, 0) => Outcome.PlayerWins,
-        (_, _) => null
+        < 0 => Outcome.EnemyWins,
+        0 => Outcome.Draw,
+        > 0 => Outcome.PlayerWins
     };
     
     public Outcome Play(Parameter parameter)
