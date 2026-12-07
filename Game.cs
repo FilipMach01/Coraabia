@@ -20,8 +20,12 @@ public class Game(Deck player, Deck enemy)
     private Outcome _lastWinner = Outcome.PlayerWins;
     
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
-    
 
+    private void NullCarry()
+    {
+        _playerCarry = 0;
+        _enemyCarry = 0;
+    }
     public Parameter ChooseEnemyParameter() =>
         Enum.GetValues<Parameter>().MaxBy(parameter => EnemyCard.GetStat(parameter));
 
@@ -65,13 +69,14 @@ public class Game(Deck player, Deck enemy)
         {
             case Outcome.PlayerWins:
                 PlayerScore += _playerCarry;
-                _playerCarry = 0;
+                NullCarry();
                 break;
             case Outcome.EnemyWins:
                 EnemyScore += _enemyCarry;
-                _enemyCarry = 0;
+                NullCarry();
                 break;
         }
+        
         
         return outcome;
     }
