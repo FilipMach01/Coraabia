@@ -10,15 +10,17 @@ public class Game(Deck player, Deck enemy)
 
     public int EnemyScore { get; private set; } = 0;
     public int EnemyCount => enemy.Count;
+    
+    private int _playerCarry = 0;
+
+    private int _enemyCarry = 0;
 
     public bool IsOver => player.Count == 0 || enemy.Count == 0;
 
     private Outcome _lastWinner = Outcome.PlayerWins;
-
-    private int _playerCarry = 0;
-
-    private int _enemyCarry = 0;
+    
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
+    
 
     public Parameter ChooseEnemyParameter() =>
         Enum.GetValues<Parameter>().MaxBy(parameter => EnemyCard.GetStat(parameter));
@@ -54,28 +56,23 @@ public class Game(Deck player, Deck enemy)
             > 0 => Outcome.PlayerWins
         };
         
+        _playerCarry += playerCard.Points;
+        _enemyCarry += enemyCard.Points;
+        
         _lastWinner = outcome == Outcome.Draw ? _lastWinner : outcome;
-        var winner = outcome switch
+        
+        switch (outcome)
         {
-            Outcome.EnemyWins => enemy,
-            Outcome.PlayerWins => player,
-            _ => null
-        };
-
-        if (winner != null)
-        {
-            if (winner == player)
-            {
-                PlayerScore += playerCard.Points;
-            }
-            else
-            {
-                EnemyScore += enemyCard.Points;
-            }
+            case Outcome.PlayerWins:
+                PlayerScore += _playerCarry;
+                _playerCarry = 0;
+                break;
+            case Outcome.EnemyWins:
+                EnemyScore += _enemyCarry;
+                _enemyCarry = 0;
+                break;
         }
         
         return outcome;
     }
-
-    
 }
