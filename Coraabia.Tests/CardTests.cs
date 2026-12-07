@@ -22,7 +22,7 @@ public class CardTests
     }
 
     [Fact]
-    public void ToString_CardWithStats_ListsNameAndStats()
+    public void ToString_Card_ListsNameStatsAndPoints()
     {
         var stats = new Dictionary<Parameter, int>
         {
@@ -30,11 +30,11 @@ public class CardTests
             [Parameter.Danger] = 5,
             [Parameter.Power] = 7
         };
-        var card = new Card("Fila", stats);
+        var card = new Card("Fila", stats, points: 2);
 
         var text = card.ToString();
 
-        Assert.Equal("Fila (Intellect 3, Danger 5, Power 7)", text);
+        Assert.Equal("Fila (Intellect 3, Danger 5, Power 7) 2", text);
     }
 
     [Fact]
