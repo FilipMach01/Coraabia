@@ -69,6 +69,18 @@ public class GameTests
     }
 
     [Fact]
+    public void PlayerScore_PlayerStatIsDoubleTheEnemyStat_AddsDoubledPoints()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6, points: 3)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 3)]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(6, game.PlayerScore);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);

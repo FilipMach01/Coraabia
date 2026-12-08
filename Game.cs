@@ -4,16 +4,16 @@ public class Game(Deck player, Deck enemy)
 {
     
     public Card PlayerCard => player.TopCard;
-    public int PlayerScore { get; private set; } = 0;
+    public int PlayerScore { get; private set; }
     public int PlayerCount => player.Count;
     public Card EnemyCard => enemy.TopCard;
 
-    public int EnemyScore { get; private set; } = 0;
+    public int EnemyScore { get; private set; }
     public int EnemyCount => enemy.Count;
     
-    private int _playerCarry = 0;
+    private int _playerCarry;
 
-    private int _enemyCarry = 0;
+    private int _enemyCarry;
 
     public bool IsOver => player.Count == 0 || enemy.Count == 0;
 
@@ -21,11 +21,13 @@ public class Game(Deck player, Deck enemy)
     
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
 
-    private void NullCarry()
+    private void ResetCarry()
     {
         _playerCarry = 0;
         _enemyCarry = 0;
     }
+    private static int WithCritical(int points, int winnerStat, int loserStat) => winnerStat >= loserStat * 2 ? points * 2 : points;
+
     public Parameter ChooseEnemyParameter() =>
         Enum.GetValues<Parameter>().MaxBy(parameter => EnemyCard.GetStat(parameter));
 
@@ -68,16 +70,14 @@ public class Game(Deck player, Deck enemy)
         switch (outcome)
         {
             case Outcome.PlayerWins:
-                PlayerScore += _playerCarry;
-                NullCarry();
+                PlayerScore += WithCritical(_playerCarry, playerStat,enemyStat);
+                ResetCarry();
                 break;
             case Outcome.EnemyWins:
-                EnemyScore += _enemyCarry;
-                NullCarry();
+                EnemyScore += WithCritical(_enemyCarry, enemyStat,playerStat);
+                ResetCarry();
                 break;
         }
-        
-        
         return outcome;
     }
 }
