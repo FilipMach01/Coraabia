@@ -93,6 +93,18 @@ public class GameTests
     }
 
     [Fact]
+    public void PlayerScore_LastDuelTiedAndPlayerHasCardsLeft_AddsPointsOfTiedCard()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5, points: 2), TestCards.Make("Spare", points: 7)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, points: 1)]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(2, game.PlayerScore);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);

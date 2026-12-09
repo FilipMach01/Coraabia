@@ -8,7 +8,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         {
             textWriter.WriteLine("Enter parameter: ");
             string? input = textReader.ReadLine();
-                
+
             if (input == null) return null;
             Parameter? inputParameter = ParameterParser.Parse(input);
 
@@ -19,7 +19,6 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             }
 
             return inputParameter;
-
         }
     }
 
@@ -29,31 +28,34 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         textWriter.WriteLine($"Enemy chooses {chosen}");
         return chosen;
     }
-    
+
     public void Run()
-    { 
-        
+    {
         while (!game.IsOver)
         {
             textWriter.WriteLine(game.PlayerCard.ToString());
             Parameter? chosen = game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter();
             if (chosen == null) return;
-            
+
             string enemyCard = game.EnemyCard.ToString();
             Outcome outcome = game.Play(chosen.Value);
-            
+
             string roundResult = outcome switch
             {
-                Outcome.EnemyWins => "You lose the round" ,
+                Outcome.EnemyWins => "You lose the round",
                 Outcome.PlayerWins => "You win the round",
                 _ => "the round is draw"
             };
             textWriter.WriteLine(enemyCard);
+            if (game.LastRoundWasCritical)
+            {
+                textWriter.WriteLine("Critical!");
+            }
+
             textWriter.WriteLine(roundResult);
             textWriter.WriteLine($"Your score: {game.PlayerScore}");
             textWriter.WriteLine($"Enemy score: {game.EnemyScore}");
             textWriter.WriteLine("-----------------------");
-
         }
 
         string result = game.Result switch
@@ -63,7 +65,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             Outcome.Draw => "You draw",
             _ => "game not finished"
         };
-        
-        textWriter.WriteLine(result);  
+
+        textWriter.WriteLine(result);
     }
 }

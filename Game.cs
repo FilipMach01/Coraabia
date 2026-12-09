@@ -18,7 +18,9 @@ public class Game(Deck player, Deck enemy)
     public bool IsOver => player.Count == 0 || enemy.Count == 0;
 
     private Outcome _lastWinner = Outcome.PlayerWins;
-    
+
+    public bool LastRoundWasCritical { get; private set; }
+
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
 
     private void ResetCarry()
@@ -26,7 +28,12 @@ public class Game(Deck player, Deck enemy)
         _playerCarry = 0;
         _enemyCarry = 0;
     }
-    private static int WithCritical(int points, int winnerStat, int loserStat) => winnerStat >= loserStat * 2 ? points * 2 : points;
+
+    private int WithCritical(int points, int winnerStat, int loserStat)
+    {
+        LastRoundWasCritical = winnerStat >= loserStat * 2;
+        return LastRoundWasCritical ? points * 2 : points;
+    }
 
     public Parameter ChooseEnemyParameter() =>
         Enum.GetValues<Parameter>().MaxBy(parameter => EnemyCard.GetStat(parameter));
@@ -50,6 +57,8 @@ public class Game(Deck player, Deck enemy)
     public Outcome Play(Parameter parameter)
     {
         if (IsOver) { throw new InvalidOperationException("The game is over."); }
+        LastRoundWasCritical = false;
+        
         Card playerCard = player.Draw();
         Card enemyCard = enemy.Draw();
         var playerStat = playerCard.GetStat(parameter);
@@ -76,6 +85,20 @@ public class Game(Deck player, Deck enemy)
             case Outcome.EnemyWins:
                 EnemyScore += WithCritical(_enemyCarry, enemyStat,playerStat);
                 ResetCarry();
+                break;
+            case Outcome.Draw:
+                if (IsOver)
+                {
+                    if (PlayerCount > 0)
+                    {
+                        PlayerScore += _playerCarry;
+                    }
+                    else if (EnemyCount > 0)
+                    {
+                        EnemyScore += _enemyCarry;
+                    }
+                    
+                }
                 break;
         }
         return outcome;

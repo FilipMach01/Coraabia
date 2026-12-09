@@ -143,6 +143,17 @@ public class ConsoleGameTests
         Assert.Contains("Enemy score: 4", screen);
     }
 
+    [Fact]
+    public void Run_CriticalRound_PrintsCritical()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 3)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("Critical!", screen);
+    }
+
     // The enemy wins the first round on Danger, so the second round is its turn,
     // and the card it holds by then is strongest on Power.
     private static Game GameWithEnemyOnTurn()
