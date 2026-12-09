@@ -4,5 +4,6 @@ public enum Parameter
 {
     Intellect,
     Danger,
-    Power
+    Power,
+    Karma
 }

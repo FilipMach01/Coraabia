@@ -34,7 +34,7 @@ public class CardTests
 
         var text = card.ToString();
 
-        Assert.Equal("Fila (Intellect 3, Danger 5, Power 7) 2", text);
+        Assert.Equal("Fila (Intellect 3, Danger 5, Power 7, Karma 0) 2", text);
     }
 
     [Fact]

@@ -21,6 +21,14 @@ public class ParameterParserTests
     }
 
     [Fact]
+    public void Parse_Karma_ReturnsKarma()
+    {
+        var parameter = ParameterParser.Parse("karma");
+
+        Assert.Equal(Parameter.Karma, parameter);
+    }
+
+    [Fact]
     public void Parse_UnknownName_ReturnsNull()
     {
         var parameter = ParameterParser.Parse("banana");

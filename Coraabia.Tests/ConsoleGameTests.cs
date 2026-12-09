@@ -45,7 +45,7 @@ public class ConsoleGameTests
 
         var screen = RunWithInput(new Game(player, enemy), "danger");
 
-        Assert.Contains("Fila (Intellect 0, Danger 6, Power 0)", screen);
+        Assert.Contains("Fila (Intellect 0, Danger 6, Power 0, Karma 0)", screen);
     }
 
     [Fact]
@@ -106,7 +106,7 @@ public class ConsoleGameTests
 
         var screen = RunWithInput(new Game(player, enemy), "danger");
 
-        Assert.Contains("Enemy (Intellect 0, Danger 5, Power 0)", screen);
+        Assert.Contains("Enemy (Intellect 0, Danger 5, Power 0, Karma 0)", screen);
     }
 
     [Fact]
@@ -118,7 +118,7 @@ public class ConsoleGameTests
         var screen = RunWithInput(new Game(player, enemy), "danger");
         var afterTheChoice = screen.Split("Enter parameter:")[1];
 
-        Assert.Contains("Bruiser (Intellect 0, Danger 5, Power 0)", afterTheChoice);
+        Assert.Contains("Bruiser (Intellect 0, Danger 5, Power 0, Karma 0)", afterTheChoice);
     }
 
     [Fact]
