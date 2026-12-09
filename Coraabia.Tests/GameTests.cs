@@ -81,6 +81,18 @@ public class GameTests
     }
 
     [Fact]
+    public void LastRoundWasCritical_PlayerStatIsDoubleTheEnemyStat_ReturnsTrue()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 3)]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.True(game.LastRoundWasCritical);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);
