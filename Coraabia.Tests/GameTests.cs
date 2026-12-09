@@ -311,6 +311,17 @@ public class GameTests
         Assert.True(differentNames > 1);
     }
 
+    [Fact]
+    public void Create_CalledManyTimes_SometimesEnemyDeclaresFirst()
+    {
+        var games = Enumerable.Range(0, 50)
+            .Select(_ => Game.Create(MakeCards(2)));
+
+        var enemyStarted = games.Any(game => !game.IsPlayerTurn);
+
+        Assert.True(enemyStarted);
+    }
+
     private static List<Card> MakeCards(int count) =>
         [.. Enumerable.Range(0, count).Select(i => TestCards.Make($"Card{i}"))];
 

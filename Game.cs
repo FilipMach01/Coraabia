@@ -43,7 +43,9 @@ public class Game(Deck player, Deck enemy)
         Deck cardsDeck = new Deck(cards);
         cardsDeck.Shuffle();
         (Deck playerDeck, Deck enemyDeck) = cardsDeck.Deal();
-        return new Game(playerDeck, enemyDeck);
+        var game = new Game(playerDeck, enemyDeck);
+        game._lastWinner = Random.Shared.Next(2) == 0 ? Outcome.PlayerWins : Outcome.EnemyWins;
+        return game;
     }
     public Outcome? Result => IsOver
         ? PlayerScore.CompareTo(EnemyScore) switch
