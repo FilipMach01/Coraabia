@@ -37,6 +37,14 @@ public class ParameterParserTests
     }
 
     [Fact]
+    public void Parse_TwoNamesWithComma_ReturnsNull()
+    {
+        var parameter = ParameterParser.Parse("danger,power");
+
+        Assert.Null(parameter);
+    }
+
+    [Fact]
     public void Parse_NumberText_ReturnsNull()
     {
         var parameter = ParameterParser.Parse("1");
