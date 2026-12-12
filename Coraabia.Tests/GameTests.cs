@@ -105,6 +105,18 @@ public class GameTests
     }
 
     [Fact]
+    public void DumpCount_OneRoundPlayed_ReturnsTwo()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5), TestCards.Make("Other")]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(2, game.DumpCount);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);

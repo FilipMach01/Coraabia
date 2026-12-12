@@ -2,17 +2,16 @@
 
 public class Game(Deck player, Deck enemy)
 {
-    
     public Card PlayerCard => player.TopCard;
     public int PlayerScore { get; private set; }
     public int PlayerCount => player.Count;
     public Card EnemyCard => enemy.TopCard;
-
     public int EnemyScore { get; private set; }
     public int EnemyCount => enemy.Count;
+    public int DumpCount { get; private set; }
     
     private int _playerCarry;
-
+    
     private int _enemyCarry;
 
     public bool IsOver => player.Count == 0 || enemy.Count == 0;
@@ -47,6 +46,7 @@ public class Game(Deck player, Deck enemy)
         game._lastWinner = Random.Shared.Next(2) == 0 ? Outcome.PlayerWins : Outcome.EnemyWins;
         return game;
     }
+
     public Outcome? Result => IsOver
         ? PlayerScore.CompareTo(EnemyScore) switch
         {
@@ -55,37 +55,42 @@ public class Game(Deck player, Deck enemy)
             > 0 => Outcome.PlayerWins
         }
         : null;
-    
+
     public Outcome Play(Parameter parameter)
     {
-        if (IsOver) { throw new InvalidOperationException("The game is over."); }
+        if (IsOver)
+        {
+            throw new InvalidOperationException("The game is over.");
+        }
+
         LastRoundWasCritical = false;
-        
+
         Card playerCard = player.Draw();
         Card enemyCard = enemy.Draw();
         var playerStat = playerCard.GetStat(parameter);
+        DumpCount += 1;
         var enemyStat = enemyCard.GetStat(parameter);
-
+        DumpCount += 1;
         var outcome = playerStat.CompareTo(enemyStat) switch
         {
             < 0 => Outcome.EnemyWins,
             0 => Outcome.Draw,
             > 0 => Outcome.PlayerWins
         };
-        
+
         _playerCarry += playerCard.Points;
         _enemyCarry += enemyCard.Points;
-        
+
         _lastWinner = outcome == Outcome.Draw ? _lastWinner : outcome;
-        
+
         switch (outcome)
         {
             case Outcome.PlayerWins:
-                PlayerScore += WithCritical(_playerCarry, playerStat,enemyStat);
+                PlayerScore += WithCritical(_playerCarry, playerStat, enemyStat);
                 ResetCarry();
                 break;
             case Outcome.EnemyWins:
-                EnemyScore += WithCritical(_enemyCarry, enemyStat,playerStat);
+                EnemyScore += WithCritical(_enemyCarry, enemyStat, playerStat);
                 ResetCarry();
                 break;
             case Outcome.Draw:
@@ -99,10 +104,11 @@ public class Game(Deck player, Deck enemy)
                     {
                         EnemyScore += _enemyCarry;
                     }
-                    
                 }
+
                 break;
         }
+
         return outcome;
     }
 }
