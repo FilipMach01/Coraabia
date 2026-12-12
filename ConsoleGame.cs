@@ -34,7 +34,8 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         while (!game.IsOver)
         {
             textWriter.WriteLine(game.PlayerCard.ToString());
-            Parameter? chosen = game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter();
+            Parameter? chosen = game.ShootoutParameter ??
+                                (game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter());
             if (chosen == null) return;
 
             string enemyCard = game.EnemyCard.ToString();
@@ -67,5 +68,6 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         };
 
         textWriter.WriteLine(result);
+        textWriter.WriteLine($"Final score {game.PlayerScore}:{game.EnemyScore}");
     }
 }

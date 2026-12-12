@@ -154,6 +154,28 @@ public class ConsoleGameTests
         Assert.Contains("Critical!", screen);
     }
 
+    [Fact]
+    public void Run_GameOver_PrintsFinalScore()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6, points: 3)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("Final score 3:0", screen);
+    }
+
+    [Fact]
+    public void Run_Shootout_DoesNotAskForParameterAgain()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5), TestCards.Make("Second", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5), TestCards.Make("Other", danger: 4)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Equal(1, screen.Split("Enter parameter:").Length - 1);
+    }
+
     // The enemy wins the first round on Danger, so the second round is its turn,
     // and the card it holds by then is strongest on Power.
     private static Game GameWithEnemyOnTurn()

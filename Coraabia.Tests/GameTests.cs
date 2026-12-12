@@ -117,6 +117,31 @@ public class GameTests
     }
 
     [Fact]
+    public void ShootoutParameter_RoundIsDraw_ReturnsComparedParameter()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5), TestCards.Make("Other")]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(Parameter.Danger, game.ShootoutParameter);
+    }
+
+    [Fact]
+    public void ShootoutParameter_ShootoutWon_ReturnsNull()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5), TestCards.Make("Second", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5), TestCards.Make("Other", danger: 5)]);
+        var game = new Game(player, enemy);
+        game.Play(Parameter.Danger);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Null(game.ShootoutParameter);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);

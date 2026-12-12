@@ -9,10 +9,12 @@ public class Game(Deck player, Deck enemy)
     public int EnemyScore { get; private set; }
     public int EnemyCount => enemy.Count;
     public int DumpCount { get; private set; }
-    
+
     private int _playerCarry;
-    
+
     private int _enemyCarry;
+
+    public Parameter? ShootoutParameter { get; private set; }
 
     public bool IsOver => player.Count == 0 || enemy.Count == 0;
 
@@ -64,6 +66,7 @@ public class Game(Deck player, Deck enemy)
         }
 
         LastRoundWasCritical = false;
+        ShootoutParameter = null;
 
         Card playerCard = player.Draw();
         Card enemyCard = enemy.Draw();
@@ -105,6 +108,8 @@ public class Game(Deck player, Deck enemy)
                         EnemyScore += _enemyCarry;
                     }
                 }
+
+                ShootoutParameter = parameter;
 
                 break;
         }
