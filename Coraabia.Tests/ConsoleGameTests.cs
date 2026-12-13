@@ -176,6 +176,17 @@ public class ConsoleGameTests
         Assert.Equal(1, screen.Split("Enter parameter:").Length - 1);
     }
 
+    [Fact]
+    public void Run_Shootout_AnnouncesTheComparedParameter()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5), TestCards.Make("Second", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5), TestCards.Make("Other", danger: 4)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("Shootout on Danger", screen);
+    }
+
     // The enemy wins the first round on Danger, so the second round is its turn,
     // and the card it holds by then is strongest on Power.
     private static Game GameWithEnemyOnTurn()

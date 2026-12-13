@@ -34,6 +34,10 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         while (!game.IsOver)
         {
             textWriter.WriteLine(game.PlayerCard.ToString());
+            if (game.ShootoutParameter is not null)
+            {
+                textWriter.WriteLine($"Shootout on {game.ShootoutParameter.Value}");
+            }
             Parameter? chosen = game.ShootoutParameter ??
                                 (game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter());
             if (chosen == null) return;
