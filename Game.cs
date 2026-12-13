@@ -89,11 +89,13 @@ public class Game(Deck player, Deck enemy)
         switch (outcome)
         {
             case Outcome.PlayerWins:
-                PlayerScore += WithCritical(_playerCarry, playerStat, enemyStat);
+                PlayerScore += WithCritical(_playerCarry, playerStat, enemyStat) + playerCard.WinBonus;
+                EnemyScore += enemyCard.LossBonus;
                 ResetCarry();
                 break;
             case Outcome.EnemyWins:
-                EnemyScore += WithCritical(_enemyCarry, enemyStat, playerStat);
+                EnemyScore += WithCritical(_enemyCarry, enemyStat, playerStat) + enemyCard.WinBonus;
+                PlayerScore += playerCard.LossBonus;
                 ResetCarry();
                 break;
             case Outcome.Draw:

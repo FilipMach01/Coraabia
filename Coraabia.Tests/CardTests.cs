@@ -48,6 +48,26 @@ public class CardTests
     }
 
     [Fact]
+    public void ToString_CardWithWinBonus_ShowsTheBonus()
+    {
+        var card = new Card("Fila", new Dictionary<Parameter, int>(), points: 2, winBonus: 3);
+
+        var text = card.ToString();
+
+        Assert.Equal("Fila (Intellect 0, Danger 0, Power 0, Karma 0) 2 Win +3", text);
+    }
+
+    [Fact]
+    public void ToString_CardWithLossBonus_ShowsTheBonus()
+    {
+        var card = new Card("Fila", new Dictionary<Parameter, int>(), points: 2, lossBonus: 3);
+
+        var text = card.ToString();
+
+        Assert.Equal("Fila (Intellect 0, Danger 0, Power 0, Karma 0) 2 Loss +3", text);
+    }
+
+    [Fact]
     public void Points_CardCreatedWithPoints_ReturnsThem()
     {
         var card = new Card("Fila", new Dictionary<Parameter, int>(), points: 3);

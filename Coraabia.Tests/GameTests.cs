@@ -142,6 +142,30 @@ public class GameTests
     }
 
     [Fact]
+    public void PlayerScore_WinningCardHasWinBonus_AddsBonus()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6, points: 3, winBonus: 2)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(5, game.PlayerScore);
+    }
+
+    [Fact]
+    public void PlayerScore_LosingCardHasLossBonus_AddsBonus()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5, lossBonus: 2)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 6)]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(2, game.PlayerScore);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);

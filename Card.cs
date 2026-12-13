@@ -1,13 +1,26 @@
 ﻿namespace Coraabia;
 
-public class Card(string name, Dictionary<Parameter, int> stats, int points = 0)
+public class Card(string name, Dictionary<Parameter, int> stats, int points = 0, int winBonus = 0, int lossBonus = 0)
 {
     public int Points { get; } = points;
     public string Name { get; } = name;
+
+    public int WinBonus { get; } = winBonus;
+
+    public int LossBonus { get; } = lossBonus;
     public int GetStat(Parameter parameter) => stats.GetValueOrDefault(parameter, 0);
 
     public override string ToString()
     {
-        return $"{Name} (Intellect {GetStat(Parameter.Intellect)}, Danger {GetStat(Parameter.Danger)}, Power {GetStat(Parameter.Power)}, Karma {GetStat(Parameter.Karma)}) {Points}";
+        string info = $"{Name} (Intellect {GetStat(Parameter.Intellect)}, Danger {GetStat(Parameter.Danger)}, Power {GetStat(Parameter.Power)}, Karma {GetStat(Parameter.Karma)}) {Points}";
+        if (WinBonus > 0)
+        {
+            info += $" Win +{WinBonus}";
+        }
+        if (LossBonus > 0)
+        {
+            info += $" Loss +{LossBonus}";
+        }
+        return info;
     }
 }
