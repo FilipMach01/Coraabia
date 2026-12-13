@@ -166,6 +166,18 @@ public class GameTests
     }
 
     [Fact]
+    public void Dump_OneRoundPlayed_ContainsBothCards()
+    {
+        var playerCard = TestCards.Make("Fila", danger: 6);
+        var enemyCard = TestCards.Make("Enemy", danger: 5);
+        var game = new Game(new Deck([playerCard]), new Deck([enemyCard]));
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal([playerCard, enemyCard], game.Dump);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);
