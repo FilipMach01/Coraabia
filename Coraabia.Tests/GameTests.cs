@@ -178,6 +178,19 @@ public class GameTests
     }
 
     [Fact]
+    public void SendChampion_PlayerSendsCard_ItBecomesThePlayerCard()
+    {
+        var champion = TestCards.Make("Champion");
+        var player = new Deck([TestCards.Make("Fila"), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy")]);
+        var game = new Game(player, enemy);
+
+        game.SendChampion(champion);
+
+        Assert.Same(champion, game.PlayerCard);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);

@@ -19,6 +19,11 @@ public class Deck(List<Card> cards)
         cards.Add(card);
     }
 
+    public void ReplaceTop(Card card)
+    {
+        cards[0] = card;
+    }
+
     public (Deck Player, Deck Enemy) Deal()
     {
         List<Card> playerCards = [];

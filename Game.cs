@@ -28,6 +28,11 @@ public class Game(Deck player, Deck enemy)
 
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
 
+    public void SendChampion(Card champion)
+    {
+        player.ReplaceTop(champion);
+    }
+
     private void ResetCarry()
     {
         _playerCarry = 0;
