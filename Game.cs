@@ -8,9 +8,11 @@ public class Game(Deck player, Deck enemy)
     public Card EnemyCard => enemy.TopCard;
     public int EnemyScore { get; private set; }
     public int EnemyCount => enemy.Count;
-    public int DumpCount { get; private set; }
+    public int DumpCount => _dump.Count;
 
-    public List<Card> Dump { get; private set; }
+    public IReadOnlyList<Card> Dump => _dump;
+
+    private readonly List<Card> _dump = [];
 
     private int _playerCarry;
 
@@ -46,7 +48,6 @@ public class Game(Deck player, Deck enemy)
         Deck cardsDeck = new Deck(cards);
         cardsDeck.Shuffle();
         (Deck playerDeck, Deck enemyDeck) = cardsDeck.Deal();
-        Dump = [];
         var game = new Game(playerDeck, enemyDeck);
         game._lastWinner = Random.Shared.Next(2) == 0 ? Outcome.PlayerWins : Outcome.EnemyWins;
         return game;
@@ -74,11 +75,9 @@ public class Game(Deck player, Deck enemy)
         Card playerCard = player.Draw();
         Card enemyCard = enemy.Draw();
         var playerStat = playerCard.GetStat(parameter);
-        DumpCount += 1;
-        Dump.Add(playerCard);
+        _dump.Add(playerCard);
         var enemyStat = enemyCard.GetStat(parameter);
-        DumpCount += 1;
-        Dump.Add(enemyCard);
+        _dump.Add(enemyCard);
         var outcome = playerStat.CompareTo(enemyStat) switch
         {
             < 0 => Outcome.EnemyWins,
