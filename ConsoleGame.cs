@@ -59,6 +59,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
 
             textWriter.WriteLine(roundResult);
             if (game.PlayerCarry > 0){textWriter.WriteLine($"Points at stake: {game.PlayerCarry}"); }
+            if (game.EnemyCarry > 0){textWriter.WriteLine($"Enemy points at stake: {game.EnemyCarry}"); }
             textWriter.WriteLine($"Your score: {game.PlayerScore}");
             textWriter.WriteLine($"Enemy score: {game.EnemyScore}");
             textWriter.WriteLine($"Your cards left: {game.PlayerCount}");
