@@ -195,7 +195,7 @@ public class ConsoleGameTests
 
         var screen = RunWithInput(new Game(player, enemy), "danger");
 
-        Assert.Contains("Cards left: 1", screen);
+        Assert.Contains("Your cards left: 1", screen);
     }
 
     [Fact]
