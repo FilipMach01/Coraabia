@@ -14,8 +14,11 @@ public class Game(Deck player, Deck enemy)
 
     private readonly List<Card> _dump = [];
 
+    public int PlayerCarry => _playerCarry;
+    
     private int _playerCarry;
 
+    public int EnemyCarry => _enemyCarry;
     private int _enemyCarry;
 
     public Parameter? ShootoutParameter { get; private set; }
@@ -120,7 +123,10 @@ public class Game(Deck player, Deck enemy)
                     }
                 }
 
-                ShootoutParameter = parameter;
+                if (!IsOver)
+                {
+                    ShootoutParameter = parameter;
+                }
 
                 break;
         }

@@ -191,6 +191,30 @@ public class GameTests
     }
 
     [Fact]
+    public void ShootoutParameter_TieEndsTheGame_ReturnsNull()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Null(game.ShootoutParameter);
+    }
+
+    [Fact]
+    public void PlayerCarry_RoundIsDraw_ReturnsTiedCardPoints()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5, points: 3), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, points: 2), TestCards.Make("Other")]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(3, game.PlayerCarry);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);
