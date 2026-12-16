@@ -73,6 +73,18 @@ public class DeckTests
         Assert.NotEqual(cards, DrawAll(deck));
     }
 
+    [Fact]
+    public void ReplaceTop_CardFromTheDeck_SwapsItWithTheTopCard()
+    {
+        var top = TestCards.Make("Top");
+        var chosen = TestCards.Make("Chosen");
+        var deck = new Deck([top, chosen]);
+
+        deck.ReplaceTop(chosen);
+
+        Assert.Equal([chosen, top], DrawAll(deck));
+    }
+
     private static List<Card> DrawAll(Deck deck)
     {
         List<Card> drawn = [];
