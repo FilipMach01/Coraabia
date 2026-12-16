@@ -209,6 +209,17 @@ public class ConsoleGameTests
         Assert.Contains("Enemy cards left: 1", screen);
     }
 
+    [Fact]
+    public void Run_RoundIsDraw_PrintsThePointsAtStake()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5, points: 3), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, points: 2), TestCards.Make("Other")]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("Points at stake: 3", screen);
+    }
+
     // The enemy wins the first round on Danger, so the second round is its turn,
     // and the card it holds by then is strongest on Power.
     private static Game GameWithEnemyOnTurn()
