@@ -215,6 +215,18 @@ public class GameTests
     }
 
     [Fact]
+    public void EnemyCarry_RoundIsDraw_ReturnsTiedCardPoints()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 5, points: 3), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5, points: 2), TestCards.Make("Other")]);
+        var game = new Game(player, enemy);
+
+        game.Play(Parameter.Danger);
+
+        Assert.Equal(2, game.EnemyCarry);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);
