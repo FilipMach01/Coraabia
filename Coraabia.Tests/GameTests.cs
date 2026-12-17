@@ -240,6 +240,21 @@ public class GameTests
     }
 
     [Fact]
+    public void SendChampion_ChampionInThePreviousDuel_IsAllowedAgainAfterPlay()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6), TestCards.Make("Second"), TestCards.Make("Third")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5), TestCards.Make("Other")]);
+        var game = new Game(player, enemy);
+        game.SendChampion(TestCards.Make("First"));
+        game.Play(Parameter.Danger);
+
+        void Act() => game.SendChampion(TestCards.Make("Second champion"));
+
+        var exception = Record.Exception(Act);
+        Assert.Null(exception);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);

@@ -33,6 +33,8 @@ public class Game(Deck player, Deck enemy)
 
     private bool _sentChampion;
 
+    public Card GetPlayerCard(int index) => player.GetCard(index - 1);
+
     public void SendChampion(Card champion)
     {
         if (_sentChampion)
@@ -42,6 +44,7 @@ public class Game(Deck player, Deck enemy)
         _sentChampion = true;
         player.ReplaceTop(champion);
     }
+    
 
     private void ResetCarry()
     {

@@ -14,6 +14,11 @@ public class Deck(List<Card> cards)
         return card;
     }
 
+    public Card GetCard(int index)
+    {
+        return cards[index];
+    }
+
     public void AddCard(Card card)
     {
         cards.Add(card);

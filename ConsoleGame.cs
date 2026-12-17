@@ -10,6 +10,21 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             string? input = textReader.ReadLine();
 
             if (input == null) return null;
+            if (input.StartsWith("champion"))
+            {
+                string[] inputSplit = input.Split(" ");
+                if (inputSplit.Length > 1 && int.TryParse(inputSplit[1], out int number))
+                {
+                    Card champion = game.GetPlayerCard(number);
+                    game.SendChampion(champion);
+                }
+                else
+                {
+                    textWriter.WriteLine("incorrect input");
+                }
+                continue;
+                
+            }
             Parameter? inputParameter = ParameterParser.Parse(input);
 
             if (inputParameter == null)
