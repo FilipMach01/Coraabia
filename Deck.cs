@@ -21,6 +21,12 @@ public class Deck(List<Card> cards)
 
     public void ReplaceTop(Card card)
     {
+        int index = cards.IndexOf(card);
+        if (index >= 0)
+        {
+            cards[index] = cards[0];
+        }
+
         cards[0] = card;
     }
 

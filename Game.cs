@@ -31,8 +31,15 @@ public class Game(Deck player, Deck enemy)
 
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
 
+    private bool _sentChampion;
+
     public void SendChampion(Card champion)
     {
+        if (_sentChampion)
+        {
+            throw new InvalidOperationException("You already sent champion");
+        }
+        _sentChampion = true;
         player.ReplaceTop(champion);
     }
 
@@ -77,8 +84,11 @@ public class Game(Deck player, Deck enemy)
             throw new InvalidOperationException("The game is over.");
         }
 
+        
+
         LastRoundWasCritical = false;
         ShootoutParameter = null;
+        _sentChampion = false;
 
         Card playerCard = player.Draw();
         Card enemyCard = enemy.Draw();

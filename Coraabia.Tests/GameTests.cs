@@ -227,6 +227,19 @@ public class GameTests
     }
 
     [Fact]
+    public void SendChampion_SecondChampionInTheSameDuel_ThrowsInvalidOperationException()
+    {
+        var player = new Deck([TestCards.Make("Fila"), TestCards.Make("Other")]);
+        var enemy = new Deck([TestCards.Make("Enemy")]);
+        var game = new Game(player, enemy);
+        game.SendChampion(TestCards.Make("First"));
+
+        void Act() => game.SendChampion(TestCards.Make("Second"));
+
+        Assert.Throws<InvalidOperationException>(Act);
+    }
+
+    [Fact]
     public void IsOver_EnemyDeckEmpty_ReturnsTrue()
     {
         var player = new Deck([TestCards.Make("Fila")]);
