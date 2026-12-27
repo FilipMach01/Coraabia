@@ -23,4 +23,15 @@ public class Card(string name, Dictionary<Parameter, int> stats, int points = 0,
         }
         return info;
     }
+
+    public string StatsToString()
+    {
+        List<string> output = new List<string>();
+        foreach (var (parameter,stat) in stats)
+        {
+            output.Add(parameter.ToString() + ":" + stat);
+        }
+        
+        return string.Join("\n", output);
+    }
 }

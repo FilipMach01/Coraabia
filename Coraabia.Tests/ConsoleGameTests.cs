@@ -49,6 +49,17 @@ public class ConsoleGameTests
     }
 
     [Fact]
+    public void Run_GameInProgress_PrintsPlayerCardInBoxWithNameAsTitle()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("╭─ Fila ─", screen);
+    }
+
+    [Fact]
     public void Run_ValidInput_PlaysRoundWithThatParameter()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 6, power: 1, points: 3)]);

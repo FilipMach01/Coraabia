@@ -1,4 +1,5 @@
 ﻿namespace Coraabia;
+using TUI;
 
 public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter)
 {
@@ -48,7 +49,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
     {
         while (!game.IsOver)
         {
-            textWriter.WriteLine(game.PlayerCard.ToString());
+            textWriter.WriteLine(Box.Draw(game.PlayerCard.StatsToString(), game.PlayerCard.Name));
             if (game.ShootoutParameter is not null)
             {
                 textWriter.WriteLine($"Shootout on {game.ShootoutParameter.Value}");

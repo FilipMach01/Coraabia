@@ -12,4 +12,8 @@
         <InternalsVisibleTo Include="Coraabia.Tests" />
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\Book\TUI\TUI.Core\TUI.Core.csproj" />
+    </ItemGroup>
+
 </Project>
