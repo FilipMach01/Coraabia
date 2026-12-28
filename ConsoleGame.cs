@@ -1,4 +1,5 @@
 ﻿namespace Coraabia;
+
 using TUI;
 
 public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter)
@@ -23,9 +24,10 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
                 {
                     textWriter.WriteLine("incorrect input");
                 }
+
                 continue;
-                
             }
+
             Parameter? inputParameter = ParameterParser.Parse(input);
 
             if (inputParameter == null)
@@ -45,20 +47,51 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         return chosen;
     }
 
+    string CardBox(Card card)
+    {
+        string output = "";
+        string cardBox = Box.Draw(card.StatsToString(), card.Name);
+        string cardBonusesBox = Box.Draw(card.Bonuses(), "Bonuses");
+
+        string[] cardToString = [cardBox, cardBonusesBox];
+        string sideBySideBonuses = Layout.SideBySide(cardToString);
+
+        if (card.LossBonus > 0)
+        {
+            output += sideBySideBonuses;
+        }
+        else
+        {
+            output += cardBox;
+        }
+
+        return output;
+    }
+
     public void Run()
     {
         while (!game.IsOver)
         {
-            textWriter.WriteLine(Box.Draw(game.PlayerCard.StatsToString(), game.PlayerCard.Name));
+            Card enemyCard = game.EnemyCard;
+            Card playerCard = game.PlayerCard;
+
+            string playerCardBox = CardBox(playerCard);
+            string enemyCardBox = CardBox(enemyCard);
+            
+            textWriter.WriteLine(playerCardBox);
+            // string[] cards = [playerCardBox, enemyCardBox];
+            // textWriter.WriteLine(Layout.SideBySide(cards));
+
             if (game.ShootoutParameter is not null)
             {
                 textWriter.WriteLine($"Shootout on {game.ShootoutParameter.Value}");
             }
+
             Parameter? chosen = game.ShootoutParameter ??
                                 (game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter());
             if (chosen == null) return;
-
-            string enemyCard = game.EnemyCard.ToString();
+            
+            textWriter.WriteLine(enemyCardBox);
             Outcome outcome = game.Play(chosen.Value);
 
             string roundResult = outcome switch
@@ -67,15 +100,23 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
                 Outcome.PlayerWins => "You win the round",
                 _ => "the round is draw"
             };
-            textWriter.WriteLine(enemyCard);
+
             if (game.LastRoundWasCritical)
             {
                 textWriter.WriteLine("Critical!");
             }
 
             textWriter.WriteLine(roundResult);
-            if (game.PlayerCarry > 0){textWriter.WriteLine($"Points at stake: {game.PlayerCarry}"); }
-            if (game.EnemyCarry > 0){textWriter.WriteLine($"Enemy points at stake: {game.EnemyCarry}"); }
+            if (game.PlayerCarry > 0)
+            {
+                textWriter.WriteLine($"Points at stake: {game.PlayerCarry}");
+            }
+
+            if (game.EnemyCarry > 0)
+            {
+                textWriter.WriteLine($"Enemy points at stake: {game.EnemyCarry}");
+            }
+
             textWriter.WriteLine($"Your score: {game.PlayerScore}");
             textWriter.WriteLine($"Enemy score: {game.EnemyScore}");
             textWriter.WriteLine($"Your cards left: {game.PlayerCount}");

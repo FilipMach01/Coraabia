@@ -38,14 +38,26 @@ public class ConsoleGameTests
     }
 
     [Fact]
-    public void Run_GameInProgress_PrintsPlayerCard()
+    public void Run_GameInProgress_PrintsPlayerCardStatsInRows()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 6)]);
         var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
 
         var screen = RunWithInput(new Game(player, enemy), "danger");
 
-        Assert.Contains("Fila (Intellect 0, Danger 6, Power 0, Karma 0)", screen);
+        Assert.Contains("│Danger:6", screen);
+    }
+
+    [Fact]
+    public void Run_PlayerCardHasLossBonus_PrintsBonusBoxNextToTheCard()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6, lossBonus: 3)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+        var bonusLine = screen.Split('\n').First(line => line.Contains("Loss +3"));
+
+        Assert.Contains("│Danger:6", bonusLine);
     }
 
     [Fact]
@@ -117,7 +129,8 @@ public class ConsoleGameTests
 
         var screen = RunWithInput(new Game(player, enemy), "danger");
 
-        Assert.Contains("Enemy (Intellect 0, Danger 5, Power 0, Karma 0)", screen);
+        Assert.Contains("╭─ Enemy ─", screen);
+        Assert.Contains("│Danger:5", screen);
     }
 
     [Fact]
@@ -129,7 +142,7 @@ public class ConsoleGameTests
         var screen = RunWithInput(new Game(player, enemy), "danger");
         var afterTheChoice = screen.Split("Enter parameter:")[1];
 
-        Assert.Contains("Bruiser (Intellect 0, Danger 5, Power 0, Karma 0)", afterTheChoice);
+        Assert.Contains("╭─ Bruiser ─", afterTheChoice);
     }
 
     [Fact]
@@ -250,7 +263,7 @@ public class ConsoleGameTests
 
         var screen = RunWithInput(new Game(player, enemy), "champion 2\ndanger");
 
-        Assert.Contains("Second (", screen);
+        Assert.Contains("╭─ Second ─", screen);
     }
 
     // The enemy wins the first round on Danger, so the second round is its turn,

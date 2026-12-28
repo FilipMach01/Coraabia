@@ -29,9 +29,26 @@ public class Card(string name, Dictionary<Parameter, int> stats, int points = 0,
         List<string> output = new List<string>();
         foreach (var (parameter,stat) in stats)
         {
-            output.Add(parameter.ToString() + ":" + stat);
+            output.Add(parameter + ":" + stat);
         }
         
         return string.Join("\n", output);
     }
+
+    public string Bonuses()
+    {
+        List<string> output = new List<string>();
+        if (WinBonus > 0)
+        {
+            output.Add($" Win +{WinBonus}");
+        }
+        if (LossBonus > 0)
+        {
+            output.Add($" Loss +{LossBonus}");
+        }
+        
+        return string.Join("\n", output);
+    }
+    
+    
 }
