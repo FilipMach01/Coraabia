@@ -49,29 +49,28 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
 
     string CardBox(Card card)
     {
-        string output = "";
         string cardBox = Box.Draw(card.StatsToString(), card.Name);
         
-        string cardBonusesBox = Box.Draw(card.Bonuses(), "Bonuses");
+        string cardBonusesBox = Box.Draw(card.BonusesToString(), "Bonuses");
         string cardPointsBox = Box.Draw(card.PointsToString, "Points");
+        string cardToStringBonusAndPoints = cardPointsBox;
 
-        string[] cardToString = [cardBox, string.Join("\n", cardBonusesBox, cardPointsBox )];
-        if (cardBonusesBox == "")
-        {
-            
-        }
-        string sideBySideBonuses = Layout.SideBySide(cardToString);
 
-        if (card.LossBonus > 0)
+        if (!string.IsNullOrEmpty(card.BonusesToString()))
         {
-            output += sideBySideBonuses;
+            cardToStringBonusAndPoints += string.Join("\n", cardToStringBonusAndPoints, cardPointsBox);
         }
-        else
-        {
-            output += cardBox;
-        }
+        
+        return SideBySideBonuses();
 
-        return output;
+        string SideBySideBonuses()
+        {
+            string[] cardToString = [cardBox, cardToStringBonusAndPoints];
+
+            string sideBySideBonuses = Layout.SideBySide(cardToString);
+        
+            return sideBySideBonuses;
+        }
     }
 
     public void Run()

@@ -36,7 +36,7 @@ public class Card(string name, Dictionary<Parameter, int> stats, int points = 0,
         return string.Join("\n", output);
     }
 
-    public string Bonuses()
+    public string BonusesToString()
     {
         List<string> output = new List<string>();
         if (WinBonus > 0)
