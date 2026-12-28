@@ -50,7 +50,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
     string CardBox(Card card)
     {
         string cardBox = Box.Draw(card.StatsToString(), card.Name);
-        
+
         string cardBonusesBox = Box.Draw(card.BonusesToString(), "Bonuses");
         string cardPointsBox = Box.Draw(card.PointsToString, "Points");
         string cardToStringBonusAndPoints = cardPointsBox;
@@ -58,9 +58,9 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
 
         if (!string.IsNullOrEmpty(card.BonusesToString()))
         {
-            cardToStringBonusAndPoints += string.Join("\n", cardToStringBonusAndPoints, cardPointsBox);
+            cardToStringBonusAndPoints = string.Join("\n", cardBonusesBox, cardPointsBox);
         }
-        
+
         return SideBySideBonuses();
 
         string SideBySideBonuses()
@@ -68,7 +68,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             string[] cardToString = [cardBox, cardToStringBonusAndPoints];
 
             string sideBySideBonuses = Layout.SideBySide(cardToString);
-        
+
             return sideBySideBonuses;
         }
     }
@@ -82,7 +82,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
 
             string playerCardBox = CardBox(playerCard);
             string enemyCardBox = CardBox(enemyCard);
-            
+
             textWriter.WriteLine(playerCardBox);
             // string[] cards = [playerCardBox, enemyCardBox];
             // textWriter.WriteLine(Layout.SideBySide(cards));
@@ -95,7 +95,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             Parameter? chosen = game.ShootoutParameter ??
                                 (game.IsPlayerTurn ? ReadPlayerParameter() : AnnounceEnemyParameter());
             if (chosen == null) return;
-            
+
             textWriter.WriteLine(enemyCardBox);
             Outcome outcome = game.Play(chosen.Value);
 
