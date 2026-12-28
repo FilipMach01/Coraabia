@@ -61,6 +61,17 @@ public class ConsoleGameTests
     }
 
     [Fact]
+    public void Run_PlayerCardHasPoints_PrintsPointsBox()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6, points: 3)]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("╭─ Points ─", screen);
+    }
+
+    [Fact]
     public void Run_GameInProgress_PrintsPlayerCardInBoxWithNameAsTitle()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 6)]);

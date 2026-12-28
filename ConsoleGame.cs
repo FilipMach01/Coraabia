@@ -51,9 +51,15 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
     {
         string output = "";
         string cardBox = Box.Draw(card.StatsToString(), card.Name);
+        
         string cardBonusesBox = Box.Draw(card.Bonuses(), "Bonuses");
+        string cardPointsBox = Box.Draw(card.PointsToString, "Points");
 
-        string[] cardToString = [cardBox, cardBonusesBox];
+        string[] cardToString = [cardBox, string.Join("\n", cardBonusesBox, cardPointsBox )];
+        if (cardBonusesBox == "")
+        {
+            
+        }
         string sideBySideBonuses = Layout.SideBySide(cardToString);
 
         if (card.LossBonus > 0)

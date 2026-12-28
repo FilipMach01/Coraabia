@@ -3,6 +3,7 @@
 public class Card(string name, Dictionary<Parameter, int> stats, int points = 0, int winBonus = 0, int lossBonus = 0)
 {
     public int Points { get; } = points;
+    public string PointsToString => Points.ToString();
     public string Name { get; } = name;
 
     public int WinBonus { get; } = winBonus;

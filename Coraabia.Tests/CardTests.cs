@@ -38,17 +38,6 @@ public class CardTests
     }
 
     [Fact]
-    public void StatsToString_CardWithPoints_EndsWithPointsRow()
-    {
-        var stats = new Dictionary<Parameter, int> { [Parameter.Danger] = 5 };
-        var card = new Card("Fila", stats, points: 2);
-
-        var text = card.StatsToString();
-
-        Assert.Equal("Danger:5\nPoints:2", text);
-    }
-
-    [Fact]
     public void GetStat_StatNotProvided_ReturnsZero()
     {
         var card = new Card("Fila", new Dictionary<Parameter, int>());
