@@ -315,6 +315,30 @@ public class ConsoleGameTests
         Assert.Contains("(2) Fila", screen);
     }
 
+    [Fact]
+    public void Run_PlayerTypesChampionTwice_PrintsMessageAndKeepsPlaying()
+    {
+        var player = new Deck([TestCards.Make("Fila"), TestCards.Make("Second", danger: 6), TestCards.Make("Third")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "champion 2\nchampion 3\ndanger");
+
+        Assert.Contains("You already sent champion", screen);
+        Assert.Contains("You win the round", screen);
+    }
+
+    [Fact]
+    public void Run_PlayerTypesChampionZero_PrintsInvalidIndexAndKeepsPlaying()
+    {
+        var player = new Deck([TestCards.Make("Fila", danger: 6), TestCards.Make("Second")]);
+        var enemy = new Deck([TestCards.Make("Enemy", danger: 5)]);
+
+        var screen = RunWithInput(new Game(player, enemy), "champion 0\ndanger");
+
+        Assert.Contains("invalid index", screen);
+        Assert.Contains("You win the round", screen);
+    }
+
     // The enemy wins the first round on Danger, so the second round is its turn,
     // and the card it holds by then is strongest on Power.
     private static Game GameWithEnemyOnTurn()

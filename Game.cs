@@ -30,18 +30,19 @@ public class Game(Deck player, Deck enemy)
     public bool LastRoundWasCritical { get; private set; }
 
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
-
-    private bool _sentChampion;
+    
+    public bool SentChampion{ get; private set; }
+    
 
     public Card GetPlayerCard(int index) => player.GetCard(index - 1);
 
     public void SendChampion(Card champion)
     {
-        if (_sentChampion)
+        if (SentChampion)
         {
             throw new InvalidOperationException("You already sent champion");
         }
-        _sentChampion = true;
+        SentChampion = true;
         player.ReplaceTop(champion);
     }
     
@@ -91,7 +92,7 @@ public class Game(Deck player, Deck enemy)
 
         LastRoundWasCritical = false;
         ShootoutParameter = null;
-        _sentChampion = false;
+        SentChampion = false;
 
         Card playerCard = player.Draw();
         Card enemyCard = enemy.Draw();

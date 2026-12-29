@@ -17,9 +17,23 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
                 string[] inputSplit = input.Split(" ");
                 if (inputSplit.Length > 1 && int.TryParse(inputSplit[1], out int number))
                 {
-                    Card champion = game.GetPlayerCard(number);
-                    game.SendChampion(champion);
-                    textWriter.WriteLine(PlayerScreen(game.PlayerCard));
+                    if (number <= game.PlayerCount)
+                    {
+                        Card champion = game.GetPlayerCard(number);
+                        if (!game.SentChampion)
+                        {
+                            game.SendChampion(champion);
+                            textWriter.WriteLine(PlayerScreen(game.PlayerCard));
+                        }
+                        else
+                        {
+                            textWriter.WriteLine("You already sent champion");
+                        }
+                    }
+                    else
+                    {
+                        textWriter.WriteLine("invalid index");
+                    }
                 }
                 else
                 {
