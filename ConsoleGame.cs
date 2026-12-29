@@ -40,6 +40,17 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         }
     }
 
+    private string DeckToString()
+    {
+        List<string> output = ["Deck:"];
+        for (int i = 1; i <= game.PlayerCount; i++)
+        {
+            output.Add($"-({i}) {game.GetPlayerCard(i)}");
+        }
+
+        return string.Join("\n", output);
+    }
+
     private Parameter AnnounceEnemyParameter()
     {
         Parameter chosen = game.ChooseEnemyParameter();
@@ -84,6 +95,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             string enemyCardBox = CardBox(enemyCard);
 
             textWriter.WriteLine(playerCardBox);
+            textWriter.WriteLine(DeckToString());
             // string[] cards = [playerCardBox, enemyCardBox];
             // textWriter.WriteLine(Layout.SideBySide(cards));
 

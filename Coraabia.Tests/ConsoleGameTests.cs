@@ -277,6 +277,20 @@ public class ConsoleGameTests
         Assert.Contains("╭─ Second ─", screen);
     }
 
+    [Fact]
+    public void Run_PlayerHasSeveralCards_PrintsNumberedDeckList()
+    {
+        var player = new Deck([TestCards.Make("Fila"), TestCards.Make("Second"), TestCards.Make("Third")]);
+        var enemy = new Deck([TestCards.Make("Enemy")]);
+
+        var screen = RunWithInput(new Game(player, enemy), "danger");
+
+        Assert.Contains("Deck:", screen);
+        Assert.Contains("(1) Fila", screen);
+        Assert.Contains("(2) Second", screen);
+        Assert.Contains("(3) Third", screen);
+    }
+
     // The enemy wins the first round on Danger, so the second round is its turn,
     // and the card it holds by then is strongest on Power.
     private static Game GameWithEnemyOnTurn()
