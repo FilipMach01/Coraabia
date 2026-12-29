@@ -19,6 +19,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
                 {
                     Card champion = game.GetPlayerCard(number);
                     game.SendChampion(champion);
+                    textWriter.WriteLine(PlayerScreen(game.PlayerCard));
                 }
                 else
                 {
@@ -83,6 +84,8 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         }
     }
 
+    private string PlayerScreen(Card playerCard) => Layout.SideBySide([CardBox(playerCard), DeckToString()]);
+
     public void Run()
     {
         while (!game.IsOver)
@@ -90,8 +93,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             Card enemyCard = game.EnemyCard;
             Card playerCard = game.PlayerCard;
 
-            string playerCardBox = CardBox(playerCard);
-            string playerScreen = Layout.SideBySide([playerCardBox, DeckToString()]);
+            string playerScreen = PlayerScreen(playerCard);
             string enemyCardBox = CardBox(enemyCard);
 
             textWriter.WriteLine(playerScreen);

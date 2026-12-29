@@ -303,6 +303,18 @@ public class ConsoleGameTests
         Assert.Contains("╭─ Fila ─", deckLine);
     }
 
+    [Fact]
+    public void Run_PlayerTypesChampion_ShowsChampionFirstInTheDeckList()
+    {
+        var player = new Deck([TestCards.Make("Fila"), TestCards.Make("Second"), TestCards.Make("Third")]);
+        var enemy = new Deck([TestCards.Make("Enemy")]);
+
+        var screen = RunWithInput(new Game(player, enemy), "champion 2\ndanger");
+
+        Assert.Contains("(1) Second", screen);
+        Assert.Contains("(2) Fila", screen);
+    }
+
     // The enemy wins the first round on Danger, so the second round is its turn,
     // and the card it holds by then is strongest on Power.
     private static Game GameWithEnemyOnTurn()
