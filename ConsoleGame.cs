@@ -66,7 +66,6 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         string cardPointsBox = Box.Draw(card.PointsToString, "Points");
         string cardToStringBonusAndPoints = cardPointsBox;
 
-
         if (!string.IsNullOrEmpty(card.BonusesToString()))
         {
             cardToStringBonusAndPoints = string.Join("\n", cardBonusesBox, cardPointsBox);
@@ -92,12 +91,10 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             Card playerCard = game.PlayerCard;
 
             string playerCardBox = CardBox(playerCard);
+            string playerScreen = Layout.SideBySide([playerCardBox, DeckToString()]);
             string enemyCardBox = CardBox(enemyCard);
 
-            textWriter.WriteLine(playerCardBox);
-            textWriter.WriteLine(DeckToString());
-            // string[] cards = [playerCardBox, enemyCardBox];
-            // textWriter.WriteLine(Layout.SideBySide(cards));
+            textWriter.WriteLine(playerScreen);
 
             if (game.ShootoutParameter is not null)
             {
