@@ -12,36 +12,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
             string? input = textReader.ReadLine();
 
             if (input == null) return null;
-            if (input.StartsWith("champion"))
-            {
-                string[] inputSplit = input.Split(" ");
-                if (inputSplit.Length > 1 && int.TryParse(inputSplit[1], out int number))
-                {
-                    if (number <= game.PlayerCount)
-                    {
-                        Card champion = game.GetPlayerCard(number);
-                        if (!game.SentChampion)
-                        {
-                            game.SendChampion(champion);
-                            textWriter.WriteLine(PlayerScreen(game.PlayerCard));
-                        }
-                        else
-                        {
-                            textWriter.WriteLine("You already sent champion");
-                        }
-                    }
-                    else
-                    {
-                        textWriter.WriteLine("invalid index");
-                    }
-                }
-                else
-                {
-                    textWriter.WriteLine("incorrect input");
-                }
-
-                continue;
-            }
+            if (TryHandleChampion(input)) continue;
 
             Parameter? inputParameter = ParameterParser.Parse(input);
 
@@ -53,6 +24,42 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
 
             return inputParameter;
         }
+    }
+
+    private bool TryHandleChampion(string input)
+    {
+        if (input.StartsWith("champion"))
+        {
+            string[] inputSplit = input.Split(" ");
+            if (inputSplit.Length > 1 && int.TryParse(inputSplit[1], out int number))
+            {
+                if (number > 0 && number <= game.PlayerCount)
+                {
+                    Card champion = game.GetPlayerCard(number);
+                    if (!game.SentChampion)
+                    {
+                        game.SendChampion(champion);
+                        textWriter.WriteLine(PlayerScreen(game.PlayerCard));
+                    }
+                    else
+                    {
+                        textWriter.WriteLine("You already sent champion");
+                    }
+                }
+                else
+                {
+                    textWriter.WriteLine("Invalid index");
+                }
+            }
+            else
+            {
+                textWriter.WriteLine("Incorrect input");
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     private string DeckToString()
@@ -73,29 +80,19 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
         return chosen;
     }
 
-    string CardBox(Card card)
+    private string CardBox(Card card)
     {
         string cardBox = Box.Draw(card.StatsToString(), card.Name);
-
-        string cardBonusesBox = Box.Draw(card.BonusesToString(), "Bonuses");
         string cardPointsBox = Box.Draw(card.PointsToString, "Points");
         string cardToStringBonusAndPoints = cardPointsBox;
 
         if (!string.IsNullOrEmpty(card.BonusesToString()))
         {
+            string cardBonusesBox = Box.Draw(card.BonusesToString(), "Bonuses");
             cardToStringBonusAndPoints = string.Join("\n", cardBonusesBox, cardPointsBox);
         }
 
-        return SideBySideBonuses();
-
-        string SideBySideBonuses()
-        {
-            string[] cardToString = [cardBox, cardToStringBonusAndPoints];
-
-            string sideBySideBonuses = Layout.SideBySide(cardToString);
-
-            return sideBySideBonuses;
-        }
+        return Layout.SideBySide([cardBox, cardToStringBonusAndPoints]);
     }
 
     private string PlayerScreen(Card playerCard) => Layout.SideBySide([CardBox(playerCard), DeckToString()]);
