@@ -191,6 +191,19 @@ public class GameTests
     }
 
     [Fact]
+    public void SendChampion_PlayerSendsCard_CostsThePlayerOnePoint()
+    {
+        var champion = TestCards.Make("Champion");
+        var player = new Deck([TestCards.Make("Fila"), champion]);
+        var enemy = new Deck([TestCards.Make("Enemy")]);
+        var game = new Game(player, enemy);
+
+        game.SendChampion(champion);
+
+        Assert.Equal(-1, game.PlayerScore);
+    }
+
+    [Fact]
     public void ShootoutParameter_TieEndsTheGame_ReturnsNull()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 5)]);

@@ -44,6 +44,7 @@ public class Game(Deck player, Deck enemy)
         }
         SentChampion = true;
         player.ReplaceTop(champion);
+        PlayerScore--;
     }
     
 

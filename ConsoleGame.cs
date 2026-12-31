@@ -48,12 +48,12 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
                 }
                 else
                 {
-                    textWriter.WriteLine("Invalid index");
+                    textWriter.WriteLine("invalid index");
                 }
             }
             else
             {
-                textWriter.WriteLine("Incorrect input");
+                textWriter.WriteLine("incorrect input");
             }
 
             return true;
