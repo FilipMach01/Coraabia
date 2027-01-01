@@ -32,6 +32,7 @@ public class Game(Deck player, Deck enemy)
     public bool IsPlayerTurn => _lastWinner == Outcome.PlayerWins;
     
     public bool SentChampion{ get; private set; }
+    public int ChampionCost{ get; private set; }
     
 
     public Card GetPlayerCard(int index) => player.GetCard(index - 1);
@@ -45,6 +46,7 @@ public class Game(Deck player, Deck enemy)
         SentChampion = true;
         player.ReplaceTop(champion);
         PlayerScore--;
+        ChampionCost++;
     }
     
 

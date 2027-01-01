@@ -204,6 +204,22 @@ public class GameTests
     }
 
     [Fact]
+    public void SendChampion_SecondChampionInTheSameRound_CostsTwoPoints()
+    {
+        var second = TestCards.Make("Second");
+        var third = TestCards.Make("Third");
+        var player = new Deck([TestCards.Make("Winner", danger: 9, points: 10), TestCards.Make("Other"), second, third]);
+        var enemy = new Deck([TestCards.Make("Loser", danger: 1), TestCards.Make("Enemy")]);
+        var game = new Game(player, enemy);
+        game.Play(Parameter.Danger);
+
+        game.SendChampion(second);
+        game.SendChampion(third);
+
+        Assert.Equal(7, game.PlayerScore);
+    }
+
+    [Fact]
     public void ShootoutParameter_TieEndsTheGame_ReturnsNull()
     {
         var player = new Deck([TestCards.Make("Fila", danger: 5)]);

@@ -40,6 +40,7 @@ public class ConsoleGame(Game game, TextReader textReader, TextWriter textWriter
                     {
                         game.SendChampion(champion);
                         textWriter.WriteLine(PlayerScreen(game.PlayerCard));
+                        textWriter.WriteLine($"Champion costs {game.ChampionCost} points");
                     }
                     else
                     {
